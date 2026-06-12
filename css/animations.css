@@ -1,0 +1,214 @@
+/* === Tetris Animations — Neon Cyberpunk === */
+
+/* Piece pulse (subtle glow animation on current piece) */
+@keyframes piece-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+/* Blink animation for hints */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* === Line Clear === */
+@keyframes line-clear-flash {
+  0% { background: white; opacity: 1; }
+  100% { background: transparent; opacity: 0; }
+}
+
+.cell.clearing {
+  animation: line-clear-flash 0.3s ease-out forwards;
+}
+
+/* === Screen Shake === */
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-3px, -2px); }
+  20% { transform: translate(3px, 2px); }
+  30% { transform: translate(-2px, 3px); }
+  40% { transform: translate(2px, -3px); }
+  50% { transform: translate(-3px, 1px); }
+  60% { transform: translate(3px, -1px); }
+  70% { transform: translate(-1px, 3px); }
+  80% { transform: translate(1px, -2px); }
+  90% { transform: translate(-2px, 1px); }
+}
+
+.shaking {
+  animation: screen-shake 0.15s ease-in-out;
+}
+
+/* === T-Spin Flash === */
+@keyframes tspin-flash {
+  0% { opacity: 0.8; background: var(--piece-T); }
+  100% { opacity: 0; background: transparent; }
+}
+
+.flash-overlay.tspin {
+  animation: tspin-flash 0.3s ease-out forwards;
+}
+
+/* === Level Up Pulse === */
+@keyframes level-up-pulse {
+  0% { opacity: 0.6; background: var(--accent); }
+  100% { opacity: 0; background: transparent; }
+}
+
+.flash-overlay.level-up {
+  animation: level-up-pulse 0.5s ease-out forwards;
+}
+
+/* === Combo Counter === */
+@keyframes combo-pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.combo-text {
+  position: absolute;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--piece-S);
+  text-shadow: 0 0 10px var(--piece-S);
+  pointer-events: none;
+  animation: combo-pop 0.8s ease-out forwards;
+}
+
+/* === Score Popup === */
+@keyframes score-pop {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-30px); opacity: 0; }
+}
+
+.score-popup {
+  position: absolute;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--accent);
+  text-shadow: 0 0 6px var(--accent-glow);
+  pointer-events: none;
+  animation: score-pop 1s ease-out forwards;
+}
+
+/* === Clear Type Text === */
+@keyframes clear-type-show {
+  0% { transform: scale(0.8); opacity: 0; }
+  20% { transform: scale(1.1); opacity: 1; }
+  80% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.clear-type-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 15px var(--accent), 0 0 30px var(--accent);
+  pointer-events: none;
+  animation: clear-type-show 1.5s ease-out forwards;
+  white-space: nowrap;
+}
+
+/* === Hard Drop Trail === */
+@keyframes drop-trail {
+  0% { opacity: 0.7; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(0); }
+}
+
+.drop-trail {
+  position: absolute;
+  width: var(--cell-size);
+  background: linear-gradient(to bottom, transparent, var(--accent));
+  opacity: 0.7;
+  pointer-events: none;
+  transform-origin: top;
+  animation: drop-trail 0.2s ease-out forwards;
+}
+
+/* === Particle Effects === */
+@keyframes particle-fly {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--px), var(--py)) scale(0); opacity: 0; }
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particle-fly 0.6s ease-out forwards;
+}
+
+/* === Perfect Clear Celebration === */
+@keyframes perfect-clear {
+  0% { opacity: 0; transform: scale(0.5); }
+  30% { opacity: 1; transform: scale(1.2); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+.perfect-clear-text {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--piece-O);
+  text-shadow: 0 0 20px var(--piece-O), 0 0 40px var(--piece-O);
+  pointer-events: none;
+  animation: perfect-clear 1.5s ease-out forwards;
+  z-index: 200;
+}
+
+/* === Game Over Animation === */
+@keyframes game-over-fill {
+  0% { height: 0; }
+  100% { height: 100%; }
+}
+
+.game-over-curtain {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(30, 30, 30, 0.8);
+  animation: game-over-fill 1.5s ease-in forwards;
+}
+
+/* === Piece Lock Highlight === */
+@keyframes lock-flash {
+  0% { filter: brightness(1.8); }
+  100% { filter: brightness(1); }
+}
+
+.cell.just-locked {
+  animation: lock-flash 0.2s ease-out;
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .shaking { animation: none !important; }
+}
+
+.reduced-motion *, 
+.reduced-motion *::before, 
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.reduced-motion .shaking { animation: none !important; }

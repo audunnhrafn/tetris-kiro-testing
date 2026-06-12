@@ -1,0 +1,135 @@
+/* === Responsive Breakpoints === */
+
+/* Tablet */
+@media (max-width: 900px) {
+  :root {
+    --cell-size: 24px;
+  }
+
+  .game-title {
+    font-size: 3rem;
+  }
+
+  .side-box {
+    min-width: 100px;
+    padding: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  :root {
+    --cell-size: 20px;
+  }
+
+  body {
+    align-items: flex-start;
+    padding-top: 10px;
+  }
+
+  .game-title {
+    font-size: 2.2rem;
+    letter-spacing: 0.15em;
+  }
+
+  .game-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 1.5em;
+  }
+
+  .game-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .right-panel {
+    flex-direction: row;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #hold-panel {
+    order: -1;
+  }
+
+  .side-box {
+    min-width: 80px;
+    padding: 8px;
+  }
+
+  .panel-title {
+    font-size: 0.65rem;
+  }
+
+  .stat-value {
+    font-size: 0.9rem;
+  }
+
+  .menu-btn {
+    width: 200px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+  }
+
+  .overlay-content {
+    padding: 24px;
+  }
+
+  .overlay-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .settings-form {
+    max-width: 300px;
+  }
+
+  .setting-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .highscore-table th,
+  .highscore-table td {
+    padding: 4px 6px;
+    font-size: 0.8rem;
+  }
+
+  .mini-grid {
+    grid-template-columns: repeat(4, 12px);
+    grid-template-rows: repeat(4, 12px);
+  }
+
+  .mini-grid .cell {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 380px) {
+  :root {
+    --cell-size: 16px;
+  }
+
+  .game-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --cell-size: 18px;
+  }
+
+  .game-layout {
+    flex-direction: row;
+  }
+
+  body {
+    padding: 5px;
+  }
+}

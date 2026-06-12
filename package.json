@@ -1,0 +1,30 @@
+{
+  "name": "modern-tetris",
+  "version": "1.0.0",
+  "description": "Modern Tetris browser game with neon cyberpunk aesthetic",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "lint": "eslint src/ tests/",
+    "format": "prettier --write src/ tests/"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "esbuild": "0.25.4",
+    "eslint": "9.28.0",
+    "fast-check": "4.1.1",
+    "http-server": "^14.1.1",
+    "prettier": "3.5.3",
+    "vitest": "3.2.1"
+  },
+  "keywords": [
+    "tetris",
+    "game",
+    "browser"
+  ],
+  "license": "MIT"
+}

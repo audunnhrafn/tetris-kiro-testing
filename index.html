@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Tetris</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <meta name="description" content="Modern Tetris browser game with neon cyberpunk aesthetic">
+</head>
+<body>
+  <div id="app" data-testid="app">
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen" data-testid="main-menu">
+      <h1 class="game-title">TETRIS</h1>
+      <p class="game-subtitle">NEON EDITION</p>
+      <nav class="menu-buttons">
+        <button id="btn-start" class="menu-btn" data-testid="menu-start-btn">START GAME</button>
+        <button id="btn-highscores" class="menu-btn" data-testid="menu-highscores-btn">HIGH SCORES</button>
+        <button id="btn-settings" class="menu-btn" data-testid="menu-settings-btn">SETTINGS</button>
+        <button id="btn-controls" class="menu-btn" data-testid="menu-controls-btn">CONTROLS</button>
+      </nav>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen" data-testid="game-screen" hidden>
+      <div class="game-layout">
+        <!-- Hold Panel -->
+        <div id="hold-panel" class="side-box" data-testid="hold-panel">
+          <h3 class="panel-title">HOLD</h3>
+          <div class="mini-grid hold-grid" data-testid="hold-grid"></div>
+        </div>
+
+        <!-- Playfield -->
+        <div id="playfield-container" data-testid="playfield-container">
+          <div id="playfield" class="playfield" data-testid="playfield"></div>
+        </div>
+
+        <!-- Side Panel -->
+        <div class="right-panel">
+          <!-- Next Queue -->
+          <div id="next-panel" class="side-box" data-testid="next-panel">
+            <h3 class="panel-title">NEXT</h3>
+            <div class="next-queue" data-testid="next-queue"></div>
+          </div>
+
+          <!-- Score Panel -->
+          <div id="score-panel" class="side-box" data-testid="score-panel">
+            <div class="stat-row">
+              <span class="stat-label">SCORE</span>
+              <span id="score-value" class="stat-value" data-testid="score-value">0</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">LEVEL</span>
+              <span id="level-value" class="stat-value" data-testid="level-value">1</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">LINES</span>
+              <span id="lines-value" class="stat-value" data-testid="lines-value">0</span>
+            </div>
+          </div>
+
+          <!-- Indicators -->
+          <div id="indicators" class="side-box" data-testid="indicators">
+            <div id="combo-indicator" class="indicator" data-testid="combo-indicator" hidden></div>
+            <div id="b2b-indicator" class="indicator" data-testid="b2b-indicator" hidden>B2B</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="overlay" data-testid="pause-overlay" hidden>
+      <div class="overlay-content">
+        <h2>PAUSED</h2>
+        <button id="btn-resume" class="menu-btn" data-testid="pause-resume-btn">RESUME</button>
+        <button id="btn-restart" class="menu-btn" data-testid="pause-restart-btn">RESTART</button>
+        <button id="btn-quit" class="menu-btn" data-testid="pause-quit-btn">QUIT TO MENU</button>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="game-over-overlay" class="overlay" data-testid="game-over-overlay" hidden>
+      <div class="overlay-content">
+        <h2>GAME OVER</h2>
+        <div id="final-stats" data-testid="final-stats">
+          <div class="stat-row"><span>SCORE</span><span id="final-score" data-testid="final-score">0</span></div>
+          <div class="stat-row"><span>LEVEL</span><span id="final-level" data-testid="final-level">1</span></div>
+          <div class="stat-row"><span>LINES</span><span id="final-lines" data-testid="final-lines">0</span></div>
+        </div>
+        <div id="name-entry" data-testid="name-entry" hidden>
+          <p>NEW HIGH SCORE!</p>
+          <input type="text" id="player-name" data-testid="player-name-input" maxlength="20" placeholder="Enter name">
+          <button id="btn-save-score" class="menu-btn" data-testid="save-score-btn">SAVE</button>
+        </div>
+        <button id="btn-play-again" class="menu-btn" data-testid="play-again-btn">PLAY AGAIN</button>
+        <button id="btn-menu" class="menu-btn" data-testid="return-menu-btn">MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen" data-testid="settings-screen" hidden>
+      <h2 class="screen-title">SETTINGS</h2>
+      <div class="settings-form" data-testid="settings-form">
+        <div class="setting-group">
+          <label>Rotation System</label>
+          <select id="setting-rotation" data-testid="setting-rotation">
+            <option value="srs">SRS (Modern)</option>
+            <option value="classic">Classic</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label>DAS (ms)</label>
+          <input type="range" id="setting-das" data-testid="setting-das" min="50" max="300" value="133">
+          <span id="das-value" data-testid="das-display">133</span>
+        </div>
+        <div class="setting-group">
+          <label>ARR (ms)</label>
+          <input type="range" id="setting-arr" data-testid="setting-arr" min="0" max="100" value="10">
+          <span id="arr-value" data-testid="arr-display">10</span>
+        </div>
+        <div class="setting-group">
+          <label>Master Volume</label>
+          <input type="range" id="setting-master-vol" data-testid="setting-master-vol" min="0" max="100" value="80">
+        </div>
+        <div class="setting-group">
+          <label>Music Volume</label>
+          <input type="range" id="setting-music-vol" data-testid="setting-music-vol" min="0" max="100" value="60">
+        </div>
+        <div class="setting-group">
+          <label>SFX Volume</label>
+          <input type="range" id="setting-sfx-vol" data-testid="setting-sfx-vol" min="0" max="100" value="80">
+        </div>
+        <div class="setting-group">
+          <label><input type="checkbox" id="setting-ghost" data-testid="setting-ghost" checked> Ghost Piece</label>
+        </div>
+        <div class="setting-group">
+          <label><input type="checkbox" id="setting-shake" data-testid="setting-shake" checked> Screen Shake</label>
+        </div>
+        <div class="setting-group">
+          <label><input type="checkbox" id="setting-reduced-motion" data-testid="setting-reduced-motion"> Reduced Motion</label>
+        </div>
+      </div>
+      <button id="btn-settings-back" class="menu-btn" data-testid="settings-back-btn">BACK</button>
+    </div>
+
+    <!-- High Scores Screen -->
+    <div id="highscores-screen" class="screen" data-testid="highscores-screen" hidden>
+      <h2 class="screen-title">HIGH SCORES</h2>
+      <table id="highscore-table" class="highscore-table" data-testid="highscore-table">
+        <thead>
+          <tr><th>#</th><th>Name</th><th>Score</th><th>Level</th><th>Lines</th><th>Date</th></tr>
+        </thead>
+        <tbody data-testid="highscore-tbody"></tbody>
+      </table>
+      <div class="highscore-actions">
+        <button id="btn-export-scores" class="menu-btn small" data-testid="export-scores-btn">EXPORT</button>
+        <button id="btn-import-scores" class="menu-btn small" data-testid="import-scores-btn">IMPORT</button>
+        <button id="btn-clear-scores" class="menu-btn small danger" data-testid="clear-scores-btn">CLEAR</button>
+      </div>
+      <button id="btn-scores-back" class="menu-btn" data-testid="scores-back-btn">BACK</button>
+    </div>
+
+    <!-- Controls Info (shown briefly on first play) -->
+    <div id="controls-hint" class="overlay controls-hint" data-testid="controls-hint" hidden>
+      <div class="controls-content" data-testid="controls-content">
+        <h3>CONTROLS</h3>
+        <div class="control-row"><span>← →</span><span>Move</span></div>
+        <div class="control-row"><span>↑</span><span>Rotate CW</span></div>
+        <div class="control-row"><span>Z</span><span>Rotate CCW</span></div>
+        <div class="control-row"><span>↓</span><span>Soft Drop</span></div>
+        <div class="control-row"><span>SPACE</span><span>Hard Drop</span></div>
+        <div class="control-row"><span>C</span><span>Hold</span></div>
+        <div class="control-row"><span>ESC</span><span>Pause</span></div>
+        <p class="hint-dismiss">Press any key to start</p>
+      </div>
+    </div>
+
+    <!-- Animation layers -->
+    <div id="particles-layer" class="particles-layer" data-testid="particles-layer"></div>
+    <div id="flash-overlay" class="flash-overlay" data-testid="flash-overlay"></div>
+
+    <!-- Announcements for screen readers -->
+    <div id="sr-announcements" class="sr-only" aria-live="polite" aria-atomic="true" data-testid="sr-announcements"></div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
